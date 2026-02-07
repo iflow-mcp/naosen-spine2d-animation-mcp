@@ -5,7 +5,6 @@ import uuid
 from typing import Dict, List, Any, Optional, Tuple
 import logging
 from psd_tools import PSDImage
-from psd_tools.constants import LayerFlags
 from PIL import Image
 
 logger = logging.getLogger("spine2d-mcp.psd_parser")

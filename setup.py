@@ -7,7 +7,7 @@ with open("requirements.txt", "r", encoding="utf-8") as fh:
     requirements = fh.read().splitlines()
 
 setup(
-    name="spine2d-animation-mcp",
+    name="iflow-mcp_naosen-spine2d-animation-mcp",
     version="0.1.0",
     author="",
     author_email="",

@@ -40,10 +40,27 @@ class McpServer:
     def register_handlers(self):
         """Register all request handlers"""
         self.handlers = {
+            "initialize": self.handle_initialize,
             "listTools": self.handle_list_tools,
             "callTool": self.handle_call_tool,
+            "tools/list": self.handle_list_tools,
+            "tools/call": self.handle_call_tool,
             "listResources": self.handle_list_resources,
             "readResource": self.handle_read_resource,
+        }
+    
+    def handle_initialize(self, params: Dict) -> Dict:
+        """Handle initialize request"""
+        return {
+            "protocolVersion": "2024-11-05",
+            "serverInfo": {
+                "name": self.name,
+                "version": self.version
+            },
+            "capabilities": {
+                "tools": {},
+                "resources": {}
+            }
         }
     
     def handle_list_tools(self, params: Dict) -> Dict:
